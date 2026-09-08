@@ -1,0 +1,239 @@
+@startuml Diagramme_Cas_Utilisation_GMAO_Hospitaliere
+
+!theme plain
+title Diagramme de Cas d'Utilisation - GMAO Hospitalière
+
+' Acteurs
+actor "Administrateur" as Admin
+actor "Responsable Maintenance" as Resp
+actor "Ingénieur Biomédical" as Ing
+actor "Technicien" as Tech
+actor "Médecin" as Med
+actor "Infirmier" as Inf
+actor "Financier" as Fin
+
+' Système
+rectangle "Système GMAO Hospitalière" {
+    
+    ' === AUTHENTIFICATION ===
+    package "Authentification" {
+        usecase "Se connecter" as UC_Login
+        usecase "Se déconnecter" as UC_Logout
+        usecase "Gérer son profil" as UC_Profile
+        usecase "Changer de thème" as UC_Theme
+    }
+    
+    ' === GESTION UTILISATEURS ===
+    package "Gestion Utilisateurs" {
+        usecase "Créer utilisateur" as UC_CreateUser
+        usecase "Modifier utilisateur" as UC_EditUser
+        usecase "Supprimer utilisateur" as UC_DeleteUser
+        usecase "Lister utilisateurs" as UC_ListUsers
+        usecase "Gérer permissions" as UC_Permissions
+    }
+    
+    ' === GESTION ÉQUIPEMENTS ===
+    package "Gestion Équipements" {
+        usecase "Ajouter équipement" as UC_AddEquip
+        usecase "Modifier équipement" as UC_EditEquip
+        usecase "Supprimer équipement" as UC_DeleteEquip
+        usecase "Consulter équipement" as UC_ViewEquip
+        usecase "Lister équipements" as UC_ListEquip
+        usecase "Changer statut équipement" as UC_StatusEquip
+    }
+    
+    ' === GESTION INTERVENTIONS ===
+    package "Gestion Interventions" {
+        usecase "Créer intervention" as UC_CreateIntervention
+        usecase "Modifier intervention" as UC_EditIntervention
+        usecase "Supprimer intervention" as UC_DeleteIntervention
+        usecase "Consulter intervention" as UC_ViewIntervention
+        usecase "Lister interventions" as UC_ListInterventions
+        usecase "Assigner technicien" as UC_AssignTech
+        usecase "Changer statut intervention" as UC_StatusIntervention
+        usecase "Ajouter rapport" as UC_AddReport
+    }
+    
+    ' === TABLEAU DE BORD ===
+    package "Tableau de Bord" {
+        usecase "Consulter dashboard" as UC_Dashboard
+        usecase "Voir statistiques" as UC_Stats
+        usecase "Générer rapports" as UC_Reports
+        usecase "Consulter KPIs" as UC_KPIs
+        usecase "Voir alertes" as UC_Alerts
+    }
+    
+    ' === MAINTENANCE SYSTÈME ===
+    package "Maintenance Système" {
+        usecase "Sauvegarder données" as UC_Backup
+        usecase "Restaurer données" as UC_Restore
+        usecase "Consulter logs" as UC_Logs
+        usecase "Diagnostiquer système" as UC_Debug
+        usecase "Gérer base de données" as UC_Database
+    }
+}
+
+' === RELATIONS ACTEURS - CAS D'UTILISATION ===
+
+' Authentification (tous les acteurs)
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_Profile
+Admin --> UC_Theme
+
+Resp --> UC_Login
+Resp --> UC_Logout
+Resp --> UC_Profile
+Resp --> UC_Theme
+
+Ing --> UC_Login
+Ing --> UC_Logout
+Ing --> UC_Profile
+Ing --> UC_Theme
+
+Tech --> UC_Login
+Tech --> UC_Logout
+Tech --> UC_Profile
+Tech --> UC_Theme
+
+Med --> UC_Login
+Med --> UC_Logout
+Med --> UC_Profile
+Med --> UC_Theme
+
+Inf --> UC_Login
+Inf --> UC_Logout
+Inf --> UC_Profile
+Inf --> UC_Theme
+
+Fin --> UC_Login
+Fin --> UC_Logout
+Fin --> UC_Profile
+Fin --> UC_Theme
+
+' Gestion Utilisateurs (Admin uniquement)
+Admin --> UC_CreateUser
+Admin --> UC_EditUser
+Admin --> UC_DeleteUser
+Admin --> UC_ListUsers
+Admin --> UC_Permissions
+
+' Gestion Équipements
+Admin --> UC_AddEquip
+Admin --> UC_EditEquip
+Admin --> UC_DeleteEquip
+Admin --> UC_ViewEquip
+Admin --> UC_ListEquip
+Admin --> UC_StatusEquip
+
+Resp --> UC_AddEquip
+Resp --> UC_EditEquip
+Resp --> UC_DeleteEquip
+Resp --> UC_ViewEquip
+Resp --> UC_ListEquip
+Resp --> UC_StatusEquip
+
+Ing --> UC_AddEquip
+Ing --> UC_EditEquip
+Ing --> UC_ViewEquip
+Ing --> UC_ListEquip
+Ing --> UC_StatusEquip
+
+Tech --> UC_ViewEquip
+Tech --> UC_ListEquip
+
+Med --> UC_ViewEquip
+Med --> UC_ListEquip
+
+' Gestion Interventions
+Admin --> UC_CreateIntervention
+Admin --> UC_EditIntervention
+Admin --> UC_DeleteIntervention
+Admin --> UC_ViewIntervention
+Admin --> UC_ListInterventions
+Admin --> UC_AssignTech
+Admin --> UC_StatusIntervention
+Admin --> UC_AddReport
+
+Resp --> UC_CreateIntervention
+Resp --> UC_EditIntervention
+Resp --> UC_DeleteIntervention
+Resp --> UC_ViewIntervention
+Resp --> UC_ListInterventions
+Resp --> UC_AssignTech
+Resp --> UC_StatusIntervention
+Resp --> UC_AddReport
+
+Ing --> UC_CreateIntervention
+Ing --> UC_EditIntervention
+Ing --> UC_ViewIntervention
+Ing --> UC_ListInterventions
+Ing --> UC_AssignTech
+Ing --> UC_StatusIntervention
+Ing --> UC_AddReport
+
+Tech --> UC_CreateIntervention
+Tech --> UC_EditIntervention
+Tech --> UC_ViewIntervention
+Tech --> UC_ListInterventions
+Tech --> UC_StatusIntervention
+Tech --> UC_AddReport
+
+Med --> UC_ViewIntervention
+Med --> UC_ListInterventions
+
+' Tableau de Bord
+Admin --> UC_Dashboard
+Admin --> UC_Stats
+Admin --> UC_Reports
+Admin --> UC_KPIs
+Admin --> UC_Alerts
+
+Resp --> UC_Dashboard
+Resp --> UC_Stats
+Resp --> UC_Reports
+Resp --> UC_KPIs
+Resp --> UC_Alerts
+
+Ing --> UC_Dashboard
+Ing --> UC_Stats
+Ing --> UC_Reports
+Ing --> UC_KPIs
+Ing --> UC_Alerts
+
+Tech --> UC_Dashboard
+Tech --> UC_Alerts
+
+Med --> UC_Dashboard
+
+Inf --> UC_Dashboard
+
+Fin --> UC_Stats
+Fin --> UC_Reports
+Fin --> UC_KPIs
+
+' Maintenance Système (Admin uniquement)
+Admin --> UC_Backup
+Admin --> UC_Restore
+Admin --> UC_Logs
+Admin --> UC_Debug
+Admin --> UC_Database
+
+' === RELATIONS ENTRE CAS D'UTILISATION ===
+
+' Extensions
+UC_CreateIntervention ..> UC_AssignTech : <<extend>>
+UC_EditIntervention ..> UC_StatusIntervention : <<extend>>
+UC_EditIntervention ..> UC_AddReport : <<extend>>
+
+' Inclusions
+UC_Dashboard ..> UC_Stats : <<include>>
+UC_Dashboard ..> UC_Alerts : <<include>>
+UC_Reports ..> UC_KPIs : <<include>>
+
+' Généralisations
+UC_CreateUser <|-- UC_EditUser
+UC_AddEquip <|-- UC_EditEquip
+UC_CreateIntervention <|-- UC_EditIntervention
+
+@enduml

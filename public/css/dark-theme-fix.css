@@ -1,0 +1,36 @@
+/* ===== CORRECTION SIMPLE POUR LE MODE SOMBRE - SANS ZOOM ===== */
+
+/* Ce fichier est maintenant minimal pour éviter les conflits */
+/* Le fichier simple-theme.css gère maintenant tous les styles */
+
+/* Désactivation des styles ultra-agressifs qui causaient le zoom */
+[data-theme="dark"] * {
+    /* Suppression de tous les styles forcés */
+}
+
+/* Seules les corrections essentielles sont conservées */
+[data-theme="dark"] .sidebar {
+    background-color: #2d2d2d !important;
+    border-right: 1px solid #404040 !important;
+}
+
+[data-theme="dark"] .sidebar * {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .header {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+}
+
+[data-theme="dark"] .header * {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .footer {
+    background-color: #2d2d2d !important;
+    border-top: 1px solid #404040 !important;
+}
+
+[data-theme="dark"] .footer * {
+    color: #ffffff !important;
+}

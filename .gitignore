@@ -1,0 +1,8 @@
+/vendor/
+.env
+.DS_Store
+*.log
+*.sql~
+uploads/
+__pycache__/
+*.pyc

@@ -1,0 +1,328 @@
+@startuml Diagramme_Classes_GMAO_Hospitaliere
+
+!theme plain
+title Diagramme de Classes - GMAO Hospitalière
+
+' === CLASSES PRINCIPALES ===
+
+class Utilisateur {
+    - id: int
+    - username: string
+    - mot_de_passe: string
+    - nom: string
+    - prenom: string
+    - email: string
+    - role: string
+    - service: string
+    - theme_preference: string
+    - date_creation: datetime
+    --
+    + seConnecter(username: string, password: string): boolean
+    + seDeconnecter(): void
+    + modifierProfil(donnees: array): boolean
+    + changerMotDePasse(ancien: string, nouveau: string): boolean
+    + changerTheme(theme: string): boolean
+    + verifierPermission(action: string): boolean
+    + obtenirRole(): string
+    + obtenirEmoji(): string
+}
+
+class Service {
+    - id: int
+    - nom: string
+    - description: string
+    - date_creation: datetime
+    --
+    + creer(nom: string, description: string): boolean
+    + modifier(donnees: array): boolean
+    + supprimer(): boolean
+    + obtenirEquipements(): array
+    + obtenirUtilisateurs(): array
+}
+
+class Equipement {
+    - id: int
+    - code: string
+    - nom: string
+    - marque: string
+    - modele: string
+    - numero_serie: string
+    - categorie: string
+    - service_id: int
+    - localisation: string
+    - date_acquisition: date
+    - statut: string
+    - observations: string
+    - date_creation: datetime
+    --
+    + creer(donnees: array): boolean
+    + modifier(donnees: array): boolean
+    + supprimer(): boolean
+    + changerStatut(statut: string): boolean
+    + obtenirInterventions(): array
+    + obtenirHistorique(): array
+    + calculerDisponibilite(): float
+    + genererCode(): string
+}
+
+class Intervention {
+    - id: int
+    - code: string
+    - titre: string
+    - description: string
+    - equipement_id: int
+    - technicien_id: int
+    - type: string
+    - priorite: string
+    - statut: string
+    - date_demande: datetime
+    - date_debut: datetime
+    - date_fin: datetime
+    - actions_realisees: string
+    --
+    + creer(donnees: array): boolean
+    + modifier(donnees: array): boolean
+    + supprimer(): boolean
+    + assignerTechnicien(technicien_id: int): boolean
+    + changerStatut(statut: string): boolean
+    + commencer(): boolean
+    + terminer(rapport: string): boolean
+    + calculerDuree(): int
+    + genererCode(): string
+}
+
+class HistoriqueMaintenance {
+    - id: int
+    - equipement_id: int
+    - intervention_id: int
+    - type_action: string
+    - description: string
+    - utilisateur_id: int
+    - date_action: datetime
+    --
+    + enregistrer(donnees: array): boolean
+    + obtenirHistorique(equipement_id: int): array
+    + obtenirStatistiques(): array
+}
+
+class Alerte {
+    - id: int
+    - titre: string
+    - message: string
+    - type: string
+    - statut: string
+    - date_creation: datetime
+    --
+    + creer(titre: string, message: string, type: string): boolean
+    + marquerLue(): boolean
+    + supprimer(): boolean
+    + obtenirAlertes(statut: string): array
+}
+
+' === CLASSES DE GESTION ===
+
+class GestionnaireAuthentification {
+    --
+    + authentifier(username: string, password: string): Utilisateur
+    + verifierSession(): boolean
+    + creerSession(utilisateur: Utilisateur): void
+    + detruireSession(): void
+    + verifierPermissions(action: string): boolean
+    + genererHash(password: string): string
+    + verifierHash(password: string, hash: string): boolean
+}
+
+class GestionnaireEquipements {
+    --
+    + lister(filtres: array): array
+    + obtenirParId(id: int): Equipement
+    + creer(donnees: array): boolean
+    + modifier(id: int, donnees: array): boolean
+    + supprimer(id: int): boolean
+    + changerStatut(id: int, statut: string): boolean
+    + rechercher(terme: string): array
+    + obtenirStatistiques(): array
+}
+
+class GestionnaireInterventions {
+    --
+    + lister(filtres: array): array
+    + obtenirParId(id: int): Intervention
+    + creer(donnees: array): boolean
+    + modifier(id: int, donnees: array): boolean
+    + supprimer(id: int): boolean
+    + assignerTechnicien(id: int, technicien_id: int): boolean
+    + planifier(id: int, date: datetime): boolean
+    + obtenirStatistiques(): array
+    + calculerKPIs(): array
+}
+
+class GestionnaireUtilisateurs {
+    --
+    + lister(): array
+    + obtenirParId(id: int): Utilisateur
+    + creer(donnees: array): boolean
+    + modifier(id: int, donnees: array): boolean
+    + supprimer(id: int): boolean
+    + changerRole(id: int, role: string): boolean
+    + obtenirTechniciens(): array
+    + verifierUnicite(username: string): boolean
+}
+
+class GestionnaireStatistiques {
+    --
+    + calculerMTTR(): float
+    + calculerMTBF(): float
+    + calculerDisponibilite(): float
+    + calculerEfficacite(): float
+    + obtenirStatistiquesEquipements(): array
+    + obtenirStatistiquesInterventions(): array
+    + genererRapport(type: string, periode: array): array
+    + obtenirKPIs(): array
+}
+
+class GestionnaireSauvegarde {
+    --
+    + sauvegarderBase(): boolean
+    + sauvegarderFichiers(): boolean
+    + restaurerBase(fichier: string): boolean
+    + restaurerFichiers(fichier: string): boolean
+    + listerSauvegardes(): array
+    + supprimerSauvegarde(fichier: string): boolean
+    + planifierSauvegarde(frequence: string): boolean
+}
+
+class GestionnaireThemes {
+    --
+    + appliquerTheme(theme: string): void
+    + sauvegarderPreference(utilisateur_id: int, theme: string): boolean
+    + obtenirTheme(utilisateur_id: int): string
+    + changerThemeInstantane(theme: string): void
+    + mettreAJourInterface(theme: string): void
+}
+
+' === CLASSES UTILITAIRES ===
+
+class Validation {
+    --
+    + validerEmail(email: string): boolean
+    + validerTelephone(telephone: string): boolean
+    + validerMotDePasse(password: string): boolean
+    + validerCode(code: string): boolean
+    + sanitiser(donnees: array): array
+    + echapper(texte: string): string
+}
+
+class BaseDonnees {
+    - connexion: PDO
+    --
+    + connecter(): PDO
+    + executer(requete: string, parametres: array): boolean
+    + selectionner(requete: string, parametres: array): array
+    + inserer(table: string, donnees: array): int
+    + modifier(table: string, donnees: array, conditions: array): boolean
+    + supprimer(table: string, conditions: array): boolean
+    + commencerTransaction(): void
+    + validerTransaction(): void
+    + annulerTransaction(): void
+}
+
+class Logger {
+    --
+    + info(message: string): void
+    + erreur(message: string): void
+    + debug(message: string): void
+    + avertissement(message: string): void
+    + enregistrer(niveau: string, message: string): void
+    + obtenirLogs(niveau: string): array
+}
+
+' === ÉNUMÉRATIONS ===
+
+enum RoleUtilisateur {
+    ADMIN
+    RESPONSABLE
+    INGENIEUR
+    TECHNICIEN
+    MEDECIN
+    INFIRMIER
+    FINANCIER
+    UTILISATEUR
+}
+
+enum StatutEquipement {
+    ACTIF
+    MAINTENANCE
+    HORS_SERVICE
+    EN_REPARATION
+}
+
+enum StatutIntervention {
+    EN_ATTENTE
+    PLANIFIEE
+    EN_COURS
+    TERMINEE
+    ANNULEE
+}
+
+enum TypeIntervention {
+    CORRECTIVE
+    PREVENTIVE
+    INSTALLATION
+    REPARATION
+    CONTROLE
+}
+
+enum PrioriteIntervention {
+    BASSE
+    NORMALE
+    HAUTE
+    URGENTE
+}
+
+enum ThemeInterface {
+    CLAIR
+    SOMBRE
+}
+
+' === RELATIONS ===
+
+' Relations d'association
+Utilisateur "1" -- "0..*" Intervention : technicien
+Utilisateur "1" -- "0..*" HistoriqueMaintenance : effectue
+Service "1" -- "0..*" Equipement : contient
+Service "1" -- "0..*" Utilisateur : emploie
+Equipement "1" -- "0..*" Intervention : fait_l_objet
+Equipement "1" -- "0..*" HistoriqueMaintenance : concerne
+Intervention "1" -- "0..*" HistoriqueMaintenance : génère
+
+' Relations de composition
+GestionnaireAuthentification "1" *-- "1" Utilisateur
+GestionnaireEquipements "1" *-- "*" Equipement
+GestionnaireInterventions "1" *-- "*" Intervention
+GestionnaireUtilisateurs "1" *-- "*" Utilisateur
+
+' Relations d'utilisation
+GestionnaireAuthentification ..> Validation : utilise
+GestionnaireEquipements ..> BaseDonnees : utilise
+GestionnaireInterventions ..> BaseDonnees : utilise
+GestionnaireUtilisateurs ..> BaseDonnees : utilise
+GestionnaireStatistiques ..> BaseDonnees : utilise
+GestionnaireSauvegarde ..> BaseDonnees : utilise
+GestionnaireThemes ..> BaseDonnees : utilise
+
+' Relations avec les énumérations
+Utilisateur -- RoleUtilisateur
+Utilisateur -- ThemeInterface
+Equipement -- StatutEquipement
+Intervention -- StatutIntervention
+Intervention -- TypeIntervention
+Intervention -- PrioriteIntervention
+
+' Relations de dépendance
+GestionnaireAuthentification ..> Logger : utilise
+GestionnaireEquipements ..> Logger : utilise
+GestionnaireInterventions ..> Logger : utilise
+BaseDonnees ..> Logger : utilise
+
+@enduml

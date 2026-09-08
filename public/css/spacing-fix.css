@@ -1,0 +1,205 @@
+/* ===== CORRECTION DES ESPACEMENTS ET CHEVAUCHEMENTS ===== */
+
+/* Corrections pour éviter le chevauchement de la sidebar */
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Layout principal */
+.container-fluid {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.row {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Sidebar fixe */
+.sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 250px !important;
+    height: 100vh !important;
+    z-index: 1000 !important;
+    overflow-y: auto !important;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1) !important;
+}
+
+/* Header ajusté pour ne pas chevaucher */
+.header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 250px !important;
+    width: calc(100% - 250px) !important;
+    height: 80px !important;
+    z-index: 999 !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1) !important;
+}
+
+/* Contenu principal avec marges correctes */
+main.col-md-9,
+main.col-lg-10,
+main {
+    margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
+    padding: 100px 20px 20px 20px !important; /* Top padding pour le header */
+    min-height: calc(100vh - 80px) !important;
+    box-sizing: border-box !important;
+}
+
+/* Footer ajusté */
+.footer {
+    margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Corrections pour les éléments internes */
+main .d-flex,
+main .card,
+main .table-responsive,
+main .row {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Corrections spécifiques pour les colonnes Bootstrap */
+main .col-md-3,
+main .col-md-4,
+main .col-md-6,
+main .col-md-9,
+main .col-md-12,
+main .col-lg-3,
+main .col-lg-4,
+main .col-lg-6,
+main .col-lg-9,
+main .col-lg-12 {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    margin-left: 0 !important;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 767px) {
+    .sidebar {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        box-shadow: none !important;
+    }
+    
+    .header {
+        position: relative !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+    
+    main.col-md-9,
+    main.col-lg-10,
+    main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 20px 15px !important;
+    }
+    
+    .footer {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Corrections pour les modals et overlays */
+.modal,
+.loading-overlay,
+.notification-container {
+    z-index: 2000 !important;
+}
+
+/* Corrections pour les dropdowns et tooltips */
+.dropdown-menu,
+.tooltip,
+.popover {
+    z-index: 1500 !important;
+}
+
+/* Scrollbar pour la sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.1);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.3);
+    border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0,0,0,0.5);
+}
+
+/* Corrections pour les boutons flottants */
+.theme-toggle {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    z-index: 1100 !important;
+}
+
+/* Corrections pour les alertes et notifications */
+.alert {
+    margin-bottom: 1rem !important;
+    position: relative !important;
+}
+
+/* Corrections pour les tableaux */
+.table-responsive {
+    overflow-x: auto !important;
+    margin-bottom: 1rem !important;
+}
+
+/* Corrections pour les cartes */
+.card {
+    margin-bottom: 1.5rem !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+/* Corrections pour les statistiques */
+.row .col-md-3 .card {
+    height: 100% !important;
+}
+
+/* Animation douce pour les transitions */
+.sidebar,
+.header,
+main {
+    transition: all 0.3s ease !important;
+}
+
+/* Corrections pour l'impression */
+@media print {
+    .sidebar {
+        display: none !important;
+    }
+    
+    .header {
+        position: relative !important;
+        left: 0 !important;
+        width: 100% !important;
+    }
+    
+    main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+}

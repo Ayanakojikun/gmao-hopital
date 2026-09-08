@@ -1,0 +1,180 @@
+/* ===== CORRECTION FORCÉE DU LAYOUT ===== */
+
+/* Forcer l'ordre normal des éléments */
+.container-fluid {
+    display: block !important;
+    flex-direction: row !important;
+}
+
+.row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+}
+
+main {
+    order: 1 !important;
+    flex: 1 !important;
+}
+
+.sidebar {
+    order: 0 !important;
+    flex: 0 0 250px !important;
+}
+
+/* Forcer les cartes et tableaux à apparaître dans l'ordre normal */
+.card {
+    position: relative !important;
+    display: block !important;
+    margin-bottom: 1rem !important;
+}
+
+.table-responsive {
+    position: relative !important;
+    display: block !important;
+}
+
+.table {
+    position: relative !important;
+    display: table !important;
+}
+
+/* Empêcher les éléments de flotter en bas */
+* {
+    position: static !important;
+}
+
+.card, .table-responsive, .table, .alert, .btn-group {
+    position: relative !important;
+}
+
+/* Forcer l'ordre des sections dans les pages */
+.main-content > * {
+    position: relative !important;
+    display: block !important;
+}
+
+/* Spécifique pour la page des alertes */
+.alerts-main-content {
+    display: block !important;
+    position: relative !important;
+}
+
+/* Spécifique pour la page des utilisateurs */
+.users-main-content {
+    display: block !important;
+    position: relative !important;
+}
+
+/* Empêcher les transformations CSS qui pourraient déplacer les éléments */
+* {
+    transform: none !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+}
+
+/* CORRECTION PRINCIPALE - Sidebar et contenu principal */
+@media (min-width: 768px) {
+    .container-fluid {
+        display: flex !important;
+        flex-direction: row !important;
+        min-height: 100vh !important;
+    }
+    
+    .row {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+    
+    .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        height: 100vh !important;
+        width: 250px !important;
+        z-index: 1000 !important;
+        overflow-y: auto !important;
+    }
+    
+    /* CORRECTION PRINCIPALE - Contenu principal avec marge pour éviter le chevauchement */
+    main.col-md-9,
+    main.col-lg-10 {
+        margin-left: 250px !important; /* Espace pour la sidebar */
+        width: calc(100% - 250px) !important;
+        padding: 20px !important;
+        min-height: 100vh !important;
+        display: block !important;
+    }
+    
+    /* Ajuster le header pour qu'il ne soit pas caché par la sidebar */
+    .header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 250px !important; /* Commencer après la sidebar */
+        width: calc(100% - 250px) !important;
+        z-index: 999 !important;
+        height: 80px !important;
+    }
+    
+    /* Ajuster le contenu principal pour qu'il commence après le header */
+    main.col-md-9,
+    main.col-lg-10 {
+        padding-top: 100px !important; /* Espace pour le header fixe */
+    }
+}
+
+/* Corrections pour mobile */
+@media (max-width: 767px) {
+    .sidebar {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+    
+    main.col-md-9,
+    main.col-lg-10 {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 15px !important;
+    }
+    
+    .header {
+        position: relative !important;
+        left: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Forcer l'affichage normal des éléments Bootstrap */
+.container-fluid, .row, .col-md-9, .col-lg-10 {
+    position: relative !important;
+}
+
+/* Forcer l'ordre d'affichage des éléments dans main */
+main > * {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Empêcher les éléments de se chevaucher */
+.card, .table-responsive, .row {
+    z-index: auto !important;
+    position: relative !important;
+}
+
+/* Corrections spécifiques pour le footer */
+.footer {
+    margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
+}
+
+@media (max-width: 767px) {
+    .footer {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}

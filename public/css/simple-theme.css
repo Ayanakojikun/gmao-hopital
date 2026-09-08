@@ -1,0 +1,356 @@
+/* ===== THÈME SIMPLE ET PROPRE - TEXTE NOIR DANS LES DEUX MODES ===== */
+
+/* Mode clair - styles par défaut */
+body, html {
+    background-color: #f8f9fa;
+    color: #212529;
+    font-size: 14px; /* Taille normale */
+}
+
+.container, .container-fluid, .main-content {
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+.card {
+    background-color: #ffffff;
+    color: #212529;
+    border: 1px solid #dee2e6;
+}
+
+.table {
+    background-color: #ffffff;
+    color: #212529;
+}
+
+.table th, .table td {
+    color: #212529;
+    border-color: #dee2e6;
+}
+
+/* Mode sombre - TEXTE NOIR CONSERVÉ pour visibilité optimale */
+[data-theme="dark"] body,
+[data-theme="dark"] html {
+    background-color: #1a1a1a;
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+    font-size: 14px; /* Taille normale - PAS DE ZOOM */
+}
+
+[data-theme="dark"] .container,
+[data-theme="dark"] .container-fluid,
+[data-theme="dark"] .main-content {
+    background-color: #1a1a1a;
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+}
+
+[data-theme="dark"] .card {
+    background-color: #ffffff; /* FOND BLANC CONSERVÉ */
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+    border: 1px solid #404040;
+}
+
+[data-theme="dark"] .card-header {
+    background-color: #f8f9fa; /* FOND CLAIR CONSERVÉ */
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+    border-bottom: 1px solid #404040;
+}
+
+[data-theme="dark"] .table {
+    background-color: #ffffff; /* FOND BLANC CONSERVÉ */
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+}
+
+[data-theme="dark"] .table th,
+[data-theme="dark"] .table td {
+    background-color: #ffffff; /* FOND BLANC CONSERVÉ */
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+    border-color: #dee2e6;
+    font-size: 14px; /* Taille normale - PAS DE ZOOM */
+}
+
+[data-theme="dark"] .table-dark th {
+    background-color: #495057;
+    color: #ffffff; /* Seuls les headers sombres gardent le texte blanc */
+}
+
+/* Formulaires - texte noir dans les deux modes */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select,
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: #ffffff;
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+    border: 1px solid #404040;
+    font-size: 14px; /* Taille normale - PAS DE ZOOM */
+}
+
+[data-theme="dark"] label,
+[data-theme="dark"] .form-label {
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+    font-size: 14px; /* Taille normale - PAS DE ZOOM */
+}
+
+/* Titres - texte noir dans les deux modes */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+    /* Conserver les tailles par défaut des titres */
+}
+
+/* Paragraphes et textes - texte noir dans les deux modes */
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] div {
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+    font-size: 14px; /* Taille normale - PAS DE ZOOM */
+}
+
+/* Liens - couleur bleue visible dans les deux modes */
+[data-theme="dark"] a {
+    color: #0d6efd;
+}
+
+[data-theme="dark"] a:hover {
+    color: #0a58ca;
+}
+
+/* Modals - fond blanc avec texte noir */
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-body,
+[data-theme="dark"] .modal-footer {
+    background-color: #ffffff;
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+    border-color: #404040;
+}
+
+/* Alertes Bootstrap - fond clair avec texte noir */
+[data-theme="dark"] .alert {
+    background-color: #f8f9fa;
+    color: #212529; /* TEXTE NOIR CONSERVÉ */
+    border: 1px solid #404040;
+}
+
+/* Badges - conserver les couleurs d'origine avec texte blanc */
+.badge {
+    color: #ffffff; /* Texte blanc pour les badges colorés */
+    font-size: 0.875em; /* Taille normale pour les badges */
+}
+
+/* Boutons - conserver les styles d'origine */
+[data-theme="dark"] .btn {
+    /* Pas de modification - garder les styles Bootstrap */
+}
+
+/* ===== CARTES COLORÉES - SOLUTION ULTRA-SPÉCIFIQUE ===== */
+/* Forcer le texte noir dans TOUTES les cartes colorées en mode sombre */
+html[data-theme="dark"] .card.text-white,
+html[data-theme="dark"] .card.text-white *,
+html[data-theme="dark"] .card.text-white h1,
+html[data-theme="dark"] .card.text-white h2,
+html[data-theme="dark"] .card.text-white h3,
+html[data-theme="dark"] .card.text-white h4,
+html[data-theme="dark"] .card.text-white h5,
+html[data-theme="dark"] .card.text-white h6,
+html[data-theme="dark"] .card.text-white p,
+html[data-theme="dark"] .card.text-white span,
+html[data-theme="dark"] .card.text-white div,
+html[data-theme="dark"] .card.text-white i,
+html[data-theme="dark"] .bg-primary,
+html[data-theme="dark"] .bg-primary *,
+html[data-theme="dark"] .bg-primary h1,
+html[data-theme="dark"] .bg-primary h2,
+html[data-theme="dark"] .bg-primary h3,
+html[data-theme="dark"] .bg-primary h4,
+html[data-theme="dark"] .bg-primary h5,
+html[data-theme="dark"] .bg-primary h6,
+html[data-theme="dark"] .bg-primary p,
+html[data-theme="dark"] .bg-primary span,
+html[data-theme="dark"] .bg-primary div,
+html[data-theme="dark"] .bg-primary i,
+html[data-theme="dark"] .bg-success,
+html[data-theme="dark"] .bg-success *,
+html[data-theme="dark"] .bg-success h1,
+html[data-theme="dark"] .bg-success h2,
+html[data-theme="dark"] .bg-success h3,
+html[data-theme="dark"] .bg-success h4,
+html[data-theme="dark"] .bg-success h5,
+html[data-theme="dark"] .bg-success h6,
+html[data-theme="dark"] .bg-success p,
+html[data-theme="dark"] .bg-success span,
+html[data-theme="dark"] .bg-success div,
+html[data-theme="dark"] .bg-success i,
+html[data-theme="dark"] .bg-danger,
+html[data-theme="dark"] .bg-danger *,
+html[data-theme="dark"] .bg-danger h1,
+html[data-theme="dark"] .bg-danger h2,
+html[data-theme="dark"] .bg-danger h3,
+html[data-theme="dark"] .bg-danger h4,
+html[data-theme="dark"] .bg-danger h5,
+html[data-theme="dark"] .bg-danger h6,
+html[data-theme="dark"] .bg-danger p,
+html[data-theme="dark"] .bg-danger span,
+html[data-theme="dark"] .bg-danger div,
+html[data-theme="dark"] .bg-danger i,
+html[data-theme="dark"] .bg-warning,
+html[data-theme="dark"] .bg-warning *,
+html[data-theme="dark"] .bg-warning h1,
+html[data-theme="dark"] .bg-warning h2,
+html[data-theme="dark"] .bg-warning h3,
+html[data-theme="dark"] .bg-warning h4,
+html[data-theme="dark"] .bg-warning h5,
+html[data-theme="dark"] .bg-warning h6,
+html[data-theme="dark"] .bg-warning p,
+html[data-theme="dark"] .bg-warning span,
+html[data-theme="dark"] .bg-warning div,
+html[data-theme="dark"] .bg-warning i,
+html[data-theme="dark"] .bg-info,
+html[data-theme="dark"] .bg-info *,
+html[data-theme="dark"] .bg-info h1,
+html[data-theme="dark"] .bg-info h2,
+html[data-theme="dark"] .bg-info h3,
+html[data-theme="dark"] .bg-info h4,
+html[data-theme="dark"] .bg-info h5,
+html[data-theme="dark"] .bg-info h6,
+html[data-theme="dark"] .bg-info p,
+html[data-theme="dark"] .bg-info span,
+html[data-theme="dark"] .bg-info div,
+html[data-theme="dark"] .bg-info i {
+    color: #212529 !important; /* TEXTE NOIR FORCÉ */
+    background-color: #ffffff !important; /* FOND BLANC FORCÉ */
+}
+
+/* Forcer spécifiquement les titres et textes des cartes de statistiques */
+html[data-theme="dark"] .card.bg-primary .card-title,
+html[data-theme="dark"] .card.bg-primary .card-text,
+html[data-theme="dark"] .card.bg-success .card-title,
+html[data-theme="dark"] .card.bg-success .card-text,
+html[data-theme="dark"] .card.bg-danger .card-title,
+html[data-theme="dark"] .card.bg-danger .card-text,
+html[data-theme="dark"] .card.bg-warning .card-title,
+html[data-theme="dark"] .card.bg-warning .card-text,
+html[data-theme="dark"] .card.bg-info .card-title,
+html[data-theme="dark"] .card.bg-info .card-text {
+    color: #212529 !important; /* TEXTE NOIR FORCÉ */
+    background-color: transparent !important;
+}
+
+/* ===== SIDEBAR - SOLUTION ULTRA-SPÉCIFIQUE ===== */
+/* Forcer la sidebar en mode sombre avec la plus haute spécificité possible */
+html[data-theme="dark"] body .sidebar,
+html[data-theme="dark"] .container-fluid .sidebar,
+html[data-theme="dark"] .row .sidebar {
+    background-color: #2d2d2d !important;
+    background: #2d2d2d !important;
+    border-right: 1px solid #404040 !important;
+}
+
+/* Forcer TOUS les éléments de la sidebar à avoir du texte blanc */
+html[data-theme="dark"] body .sidebar *,
+html[data-theme="dark"] .container-fluid .sidebar *,
+html[data-theme="dark"] .row .sidebar *,
+html[data-theme="dark"] .sidebar h1,
+html[data-theme="dark"] .sidebar h2,
+html[data-theme="dark"] .sidebar h3,
+html[data-theme="dark"] .sidebar h4,
+html[data-theme="dark"] .sidebar h5,
+html[data-theme="dark"] .sidebar h6,
+html[data-theme="dark"] .sidebar p,
+html[data-theme="dark"] .sidebar span,
+html[data-theme="dark"] .sidebar div,
+html[data-theme="dark"] .sidebar a,
+html[data-theme="dark"] .sidebar li,
+html[data-theme="dark"] .sidebar ul,
+html[data-theme="dark"] .sidebar .nav-link,
+html[data-theme="dark"] .sidebar .nav-text,
+html[data-theme="dark"] .sidebar .nav-icon,
+html[data-theme="dark"] .sidebar .user-name,
+html[data-theme="dark"] .sidebar .user-role,
+html[data-theme="dark"] .sidebar .sidebar-header,
+html[data-theme="dark"] .sidebar .sidebar-nav,
+html[data-theme="dark"] .sidebar .sidebar-footer,
+html[data-theme="dark"] .sidebar .user-card,
+html[data-theme="dark"] .sidebar .user-details {
+    color: #ffffff !important;
+    background-color: transparent !important;
+}
+
+/* Forcer les liens de navigation */
+html[data-theme="dark"] .sidebar .nav-link {
+    color: #ffffff !important;
+    background-color: transparent !important;
+}
+
+html[data-theme="dark"] .sidebar .nav-link:hover {
+    background-color: #404040 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .sidebar .nav-item.active .nav-link {
+    background-color: #3498db !important;
+    color: #ffffff !important;
+}
+
+/* User card en mode sombre */
+html[data-theme="dark"] .sidebar .user-card {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid #404040 !important;
+}
+
+/* User avatar - garder le fond bleu */
+html[data-theme="dark"] .sidebar .user-avatar {
+    background-color: #3498db !important;
+    color: #ffffff !important;
+}
+
+/* Header - adaptation pour le mode sombre */
+[data-theme="dark"] .header {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+}
+
+[data-theme="dark"] .header * {
+    color: #ffffff !important; /* Texte blanc pour le header en mode sombre */
+}
+
+/* Footer - adaptation pour le mode sombre */
+[data-theme="dark"] .footer {
+    background-color: #2d2d2d !important;
+    border-top: 1px solid #404040 !important;
+}
+
+[data-theme="dark"] .footer * {
+    color: #ffffff !important; /* Texte blanc pour le footer en mode sombre */
+}
+
+/* Corrections pour les éléments spéciaux */
+[data-theme="dark"] .text-muted {
+    color: #6c757d !important;
+}
+
+[data-theme="dark"] .border-bottom {
+    border-bottom-color: #404040 !important;
+}
+
+/* Scrollbars pour le mode sombre */
+[data-theme="dark"] ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #404040;
+    border-radius: 4px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: #555555;
+}

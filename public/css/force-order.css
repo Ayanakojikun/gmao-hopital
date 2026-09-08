@@ -1,0 +1,140 @@
+/* ===== FORCER L'ORDRE CORRECT DES ÉLÉMENTS ===== */
+
+/* SOLUTION ULTRA-SPÉCIFIQUE POUR FORCER L'ORDRE */
+
+/* Page des alertes - Forcer le tableau en haut */
+.container-fluid .row main .card:first-of-type {
+    order: -1 !important;
+    margin-bottom: 2rem !important;
+}
+
+/* Page des alertes - Forcer les statistiques en bas */
+.container-fluid .row main .row:last-of-type {
+    order: 1 !important;
+    margin-top: 2rem !important;
+}
+
+/* Page des utilisateurs - Forcer le tableau en haut */
+.container-fluid .row main .card {
+    order: -1 !important;
+    margin-top: 1rem !important;
+}
+
+/* Forcer l'affichage en bloc pour tous les éléments principaux */
+main > * {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+}
+
+/* Empêcher les éléments de flotter */
+.card, .table-responsive, .table, .row {
+    float: none !important;
+    position: relative !important;
+    clear: both !important;
+}
+
+/* Forcer l'ordre d'affichage normal */
+main {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Spécifique pour la page des alertes */
+main .card:has(.table) {
+    order: -10 !important;
+}
+
+main .row:has(.bg-danger) {
+    order: 10 !important;
+}
+
+/* Alternative sans :has() pour compatibilité */
+main .card[class*="mb-4"] {
+    order: -10 !important;
+}
+
+main .row[class*="col-md-3"] {
+    order: 10 !important;
+}
+
+/* Forcer l'affichage séquentiel */
+.d-flex {
+    display: block !important;
+}
+
+.flex-wrap {
+    flex-wrap: nowrap !important;
+}
+
+/* Corrections spécifiques pour Bootstrap */
+.container-fluid {
+    display: block !important;
+}
+
+.row {
+    display: block !important;
+    margin: 0 !important;
+}
+
+.col-md-9, .col-lg-10 {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 15px !important;
+}
+
+/* Forcer l'ordre avec des numéros spécifiques */
+main > .d-flex:first-child {
+    order: -100 !important; /* Header de page */
+}
+
+main > .card {
+    order: -50 !important; /* Tableaux */
+}
+
+main > .row:last-child {
+    order: 50 !important; /* Statistiques */
+}
+
+/* Solution de dernier recours - utiliser des marges importantes */
+.card {
+    margin-top: 0 !important;
+    margin-bottom: 2rem !important;
+}
+
+.row:last-child {
+    margin-top: 3rem !important;
+}
+
+/* Empêcher les transformations CSS */
+* {
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Forcer la visibilité */
+.card, .table, .row {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Corrections pour les media queries */
+@media (min-width: 768px) {
+    .container-fluid {
+        display: block !important;
+    }
+    
+    .row {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+    }
+    
+    main {
+        display: block !important;
+        order: 1 !important;
+    }
+    
+    .sidebar {
+        order: 0 !important;
+    }
+}
