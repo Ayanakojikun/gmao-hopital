@@ -13,11 +13,6 @@
                 <p><i class="fas fa-phone"></i> +212 5 22 45 67 89</p>
             </div>
             
-            <div class="footer-section">
-                <h4>🔧 Assistance</h4>
-                <p><a href="../users/debug.php"><i class="fas fa-bug"></i> Page de débogage</a></p>
-                <p><a href="../simple_backup.php"><i class="fas fa-download"></i> Sauvegarde simple</a></p>
-            </div>
         </div>
         
         <div class="footer-bottom">

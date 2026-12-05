@@ -6,3 +6,10 @@
 uploads/
 __pycache__/
 *.pyc
+
+# Sauvegardes et verrou d'installation (données locales)
+backups/*
+!backups/.htaccess
+!backups/README.md
+config/installed.lock
+.vscode/

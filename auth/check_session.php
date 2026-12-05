@@ -7,13 +7,16 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-// Vérifier expiration session (30 minutes)
-if (isset($_SESSION['login_time']) && (time() - $_SESSION['login_time'] > 1800)) {
+// Expiration après 30 minutes d'inactivité
+$last = $_SESSION['last_activity'] ?? $_SESSION['login_time'] ?? time();
+if (time() - $last > 1800) {
     session_unset();
     session_destroy();
     header('Location: login.php?expired=1');
     exit();
 }
+
+$_SESSION['last_activity'] = time();
 
 // Variables utilisateur pour les pages
 $user_id = $_SESSION['user_id'] ?? null;

@@ -10,6 +10,10 @@ if (!checkSpecificPermission('equipement_delete')) {
 
 $equipement_id = $_GET['id'] ?? '';
 
+if (!csrf_valid($_GET['token'] ?? '')) {
+    redirectWithMessage('index.php', 'Lien de suppression invalide ou expiré, veuillez réessayer', 'error');
+}
+
 if (empty($equipement_id) || !is_numeric($equipement_id)) {
     redirectWithMessage('index.php', 'ID d\'équipement invalide', 'error');
 }

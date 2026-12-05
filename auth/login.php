@@ -35,6 +35,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $user = $stmt->fetch();
             
             if ($user && password_verify($password, $user['mot_de_passe'])) {
+                // Nouvel identifiant de session (protection contre la fixation de session)
+                session_regenerate_id(true);
+
                 // Créer session
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['user_nom'] = $user['nom'];
@@ -44,6 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['user_role'] = $user['role'];
                 $_SESSION['user_service'] = $user['service'] ?? '';
                 $_SESSION['login_time'] = time();
+                $_SESSION['last_activity'] = time();
                 
                 // Rediriger
                 header('Location: ../dashboard/index.php');
@@ -52,7 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = "Identifiants incorrects";
             }
         } catch (Exception $e) {
-            $error = "Erreur système : " . $e->getMessage();
+            error_log("Erreur de connexion : " . $e->getMessage());
+            $error = "Erreur système, veuillez réessayer plus tard";
         }
     }
 }

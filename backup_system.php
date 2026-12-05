@@ -1,10 +1,26 @@
 <?php
 require_once('auth/check_session.php');
 require_once('includes/functions.php');
+require_once('config/db.php');
 
 // Vérifier que l'utilisateur est admin
 if (!isset($_SESSION['user_role']) || $_SESSION['user_role'] !== 'admin') {
     header('Location: dashboard/index.php');
+    exit();
+}
+
+// Téléchargement d'une sauvegarde (le dossier backups/ n'est pas accessible directement)
+if (isset($_GET['download'])) {
+    $name = basename((string) $_GET['download']);
+    $path = __DIR__ . '/backups/' . $name;
+    if (!preg_match('/^gmao_(backup|files)_[0-9_-]+\.(sql|zip)$/', $name) || !is_file($path)) {
+        http_response_code(404);
+        exit('Sauvegarde introuvable');
+    }
+    header('Content-Type: application/octet-stream');
+    header('Content-Disposition: attachment; filename="' . $name . '"');
+    header('Content-Length: ' . filesize($path));
+    readfile($path);
     exit();
 }
 
@@ -25,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             
             // Connexion à la base de données
-            $pdo = new PDO("mysql:host=localhost;dbname=gmao_hopital;charset=utf8", "root", "");
+            $pdo = db();
             $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             
             // Nom du fichier de sauvegarde
@@ -522,7 +538,7 @@ $pdoAvailable = class_exists('PDO');
                                                 <td><?= $backup['size'] ?></td>
                                                 <td><?= $backup['date'] ?></td>
                                                 <td>
-                                                    <a href="backups/<?= $backup['name'] ?>" class="btn btn-sm btn-info" download>
+                                                    <a href="backup_system.php?download=<?= urlencode($backup['name']) ?>" class="btn btn-sm btn-info">
                                                         <i class="fas fa-download"></i>
                                                         Télécharger
                                                     </a>

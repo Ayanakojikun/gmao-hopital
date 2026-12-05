@@ -158,7 +158,7 @@ try {
                                             <?php endif; ?>
                                             
                                             <?php if (checkSpecificPermission('intervention_delete')): ?>
-                                                <a href="supprimer.php?id=<?= $intervention['id'] ?>" 
+                                                <a href="supprimer.php?id=<?= $intervention['id'] ?>&amp;token=<?= csrf_token() ?>" 
                                                    class="btn btn-danger btn-sm"
                                                    title="Supprimer"
                                                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette intervention ?')">
