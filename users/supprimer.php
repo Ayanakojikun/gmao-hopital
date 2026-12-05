@@ -10,6 +10,10 @@ if ($_SESSION['user_role'] !== 'admin') {
 
 $user_id_to_delete = $_GET['id'] ?? '';
 
+if (!csrf_valid($_GET['token'] ?? '')) {
+    redirectWithMessage('index.php', 'Lien de suppression invalide ou expiré, veuillez réessayer', 'error');
+}
+
 if (empty($user_id_to_delete) || !is_numeric($user_id_to_delete)) {
     redirectWithMessage('index.php', 'ID utilisateur invalide', 'error');
 }

@@ -180,7 +180,7 @@ try {
                                             <?php endif; ?>
                                             
                                             <?php if (checkSpecificPermission('equipement_delete')): ?>
-                                            <a href="supprimer.php?id=<?= $equipement['id'] ?>" 
+                                            <a href="supprimer.php?id=<?= $equipement['id'] ?>&amp;token=<?= csrf_token() ?>" 
                                                class="btn btn-danger btn-sm"
                                                title="Supprimer"
                                                onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet équipement ?')">

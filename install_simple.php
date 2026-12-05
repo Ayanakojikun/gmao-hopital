@@ -1,5 +1,21 @@
 <?php
-// install_simple.php - Installation en 1 clic
+// install_simple.php - Installation en 1 clic (base de démonstration)
+//
+// Sécurité : ce script supprime et recrée la base. Il n'est accessible que
+// depuis la machine locale et se bloque après une installation réussie
+// (fichier config/installed.lock ; supprimez-le pour réinstaller).
+$remote = $_SERVER['REMOTE_ADDR'] ?? '';
+if (!in_array($remote, ['127.0.0.1', '::1'], true)) {
+    http_response_code(403);
+    exit("Installation autorisée uniquement depuis la machine locale.");
+}
+$lockFile = __DIR__ . '/config/installed.lock';
+if (file_exists($lockFile)) {
+    http_response_code(403);
+    exit("Application déjà installée. Supprimez config/installed.lock pour réinstaller (la base sera effacée).");
+}
+define('GMAO_NO_AUTOCONNECT', true);
+require_once __DIR__ . '/config/db.php';
 $title = "Installation Simple - GMAO Hospitalière";
 ?>
 <!DOCTYPE html>
@@ -108,7 +124,7 @@ $title = "Installation Simple - GMAO Hospitalière";
             
             try {
                 // 1. Tester la connexion MySQL
-                $pdo = new PDO('mysql:host=localhost;port=3306;charset=utf8mb4', 'root', '');
+                $pdo = db(false);
                 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                 echo "<p style='color: green;'>✅ Connexion MySQL réussie</p>";
                 
@@ -249,42 +265,10 @@ $title = "Installation Simple - GMAO Hospitalière";
                     ('Stock bas', 'Pièces de rechange en stock bas', 'stock', 'non_lu')");
                 echo "<p style='color: green;'>✅ Alertes insérées</p>";
                 
-                // 5. Créer le fichier de configuration
-                $config_content = "<?php
-// Configuration de la base de données
-define('DB_HOST', 'localhost');
-define('DB_PORT', '3306');
-define('DB_NAME', 'gmao_hopital');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_CHARSET', 'utf8mb4');
+                // 5. Verrouiller l'installation
+                file_put_contents($lockFile, date('c'));
+                echo "<p style='color: green;'>✅ Installation verrouillée (config/installed.lock)</p>";
 
-// Connexion PDO
-try {
-    \$dsn = \"mysql:host=\" . DB_HOST . \";port=\" . DB_PORT . \";dbname=\" . DB_NAME . \";charset=\" . DB_CHARSET;
-    
-    \$options = [
-        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES   => false,
-    ];
-    
-    \$pdo = new PDO(\$dsn, DB_USER, DB_PASS, \$options);
-    return \$pdo;
-    
-} catch (PDOException \$e) {
-    die(\"Erreur de connexion à la base de données: \" . \$e->getMessage());
-}
-?>";
-                
-                // Créer le dossier config s'il n'existe pas
-                if (!file_exists('config')) {
-                    mkdir('config', 0777, true);
-                }
-                
-                file_put_contents('config/db.php', $config_content);
-                echo "<p style='color: green;'>✅ Fichier de configuration créé</p>";
-                
                 // 6. Vérification finale
                 echo "<hr>";
                 echo "<h3>🎉 Installation terminée avec succès !</h3>";
@@ -324,7 +308,7 @@ try {
             } catch (Exception $e) {
                 echo "<div class='error'>";
                 echo "<h3>❌ Erreur lors de l'installation</h3>";
-                echo "<p><strong>Message :</strong> " . $e->getMessage() . "</p>";
+                echo "<p><strong>Message :</strong> " . htmlspecialchars($e->getMessage()) . "</p>";
                 echo "<p><strong>Solution :</strong></p>";
                 echo "<ol>";
                 echo "<li>Vérifiez que MySQL est démarré (WAMP/XAMPP/MAMP)</li>";

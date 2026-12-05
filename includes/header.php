@@ -17,7 +17,7 @@ if (isset($user_id)) {
                 ['url' => '../dashboard/alertes.php', 'icon' => '🚨', 'label' => 'Alertes'],
                 ['url' => '../users/diagrammes.php', 'icon' => '📋', 'label' => 'Diagrammes UML'],
                 ['url' => '../users/parametres.php', 'icon' => '⚙️', 'label' => 'Paramètres'],
-                ['url' => '../users/debug.php', 'icon' => '🐛', 'label' => 'Débogage']
+                ['url' => '../backup_system.php', 'icon' => '💾', 'label' => 'Sauvegardes']
             ];
             break;
         case 'responsable':

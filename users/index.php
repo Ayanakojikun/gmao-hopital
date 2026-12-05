@@ -82,7 +82,7 @@ include '../includes/header.php';
                                                 <i class="fas fa-edit"></i>
                                             </a>
                                             <?php if ($user['id'] != $user_id): // Ne pas permettre de se supprimer soi-même ?>
-                                            <a href="supprimer.php?id=<?= $user['id'] ?>" 
+                                            <a href="supprimer.php?id=<?= $user['id'] ?>&amp;token=<?= csrf_token() ?>" 
                                                class="btn btn-outline-danger btn-sm" 
                                                title="Supprimer"
                                                onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')">

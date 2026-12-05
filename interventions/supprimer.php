@@ -10,6 +10,10 @@ if (!checkSpecificPermission('intervention_delete')) {
 
 $intervention_id = $_GET['id'] ?? '';
 
+if (!csrf_valid($_GET['token'] ?? '')) {
+    redirectWithMessage('index.php', 'Lien de suppression invalide ou expiré, veuillez réessayer', 'error');
+}
+
 if (empty($intervention_id) || !is_numeric($intervention_id)) {
     redirectWithMessage('index.php', 'ID d\'intervention invalide', 'error');
 }
